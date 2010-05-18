@@ -2,6 +2,8 @@
 
 Welcome to OpenBB! This project aims to create an open-source remake of the iconic 1997 strategy game "Beasts and Bumpkins" developed by "Worldweaver Productions".
 
+{{http://durchschuss.du.funpic.de/games/images/beasts.jpg|original cover}}
+
 == File formats ==
 
 Find some details about the file formats used in the original B&B game here: [[B&B file formats]]
