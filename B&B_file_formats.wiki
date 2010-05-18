@@ -1,4 +1,4 @@
-This section explains some the file formats used by B&B in detail.
+This article explains some the file formats used by B&B in detail.
 
 <<toc>>
 
@@ -76,7 +76,7 @@ else // compressed data
 }
 }}}
 
-The compression used in some files is as follows. \\
+The compression used in some files is an RLE variation because one color in the palette will be the transparency, which will occur a lot. \\
 Many thanks to GameZelda who discovered the algorithm (http://forum.xentax.com/viewtopic.php?p=33162#p33162)
 {{{
 #!c
@@ -149,3 +149,28 @@ for(i=0; i<numFiles; i++)
 
 Also see the OpenBB implementation:
 <<file openbb/io/fatfile.d>>
+
+== .MIS map files ==
+
+These files contain map data which is used for missions as well as savegames.
+
+Its format is pretty unknown to date:
+
+{{{
+#!d
+char magic[8]; // "MAPV1.25"
+char mapname[64];
+byte uk; // -64
+byte uk2; // -64
+}}}
+
+== .DAT lookup tables ==
+
+mix.dat and reflect.dat are palette lookup tables.
+
+I think reflect generates the colors needed when drawing a bitmap reflected in the water. \\
+mix.dat probably controls mixing of colors - i.e. if you have palette index 23 and mix it with palette index 49, you get palette index 18 as the best color for the two mixed.
+
+This data can be generated, but as this process involves a lot of lookups and weightings they're cached to disk. The code for this is present in the exe.
+
+I know that one color range on all objects was replaced to generate a team color. But I couldn't find out yet how this works.
