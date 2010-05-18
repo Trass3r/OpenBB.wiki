@@ -1,0 +1,151 @@
+This section explains some the file formats used by B&B in detail.
+
+<<toc>>
+
+== .BOX archives ==
+
+The .BOX files used by Beasts & Bumpkins are normal archives storing one file after the other without any directory.
+
+ Here is my 010 Editor binary template:
+{{{
+#!d
+char magic[3]; // "BOX"
+byte uk1;
+uint uk2; // 65536
+struct Entry {
+    string filename;
+    byte garbage[255-Strlen(filename)];
+    string path;
+    byte garbage2[255-Strlen(path)];
+    ushort year; // SYSTEMTIME
+    ushort month;
+    ushort dayofweek;
+    ushort day;
+    ushort hour;
+    ushort minute;
+    ushort second;
+    ushort milliseconds;
+    uint size;
+    char data[size];
+}entries[1024]<optimize=false>;
+}}}
+
+== .MFB graphics ==
+
+The .mfb files contain all of the sprites. They contain 8-bit indexed color data using the palettes stored in the main game executable. \\
+These palettes are included in <<file openbb/io/palette.d>>.
+
+{{http://s5.directupload.net/images/091229/3ymzwn7l.jpg|sprite example}}
+
+{{{
+#!d
+typedef ushort FLAGS<read=readFlags>;
+
+string readFlags(FLAGS flags)
+{
+	string s="";
+	if(flags & 1) Strcat(s,"FLAG1 | ");
+	if(flags & 2) Strcat(s,"COMPRESSED | ");
+	if(flags & 4) Strcat(s,"FLAG4");
+	return s;
+}
+
+char magic[3]; // "MFB"
+char version[3]; // should be 101d (= 65h)
+ushort width; // is the width of a single image
+ushort height; // is the height of a single image
+ushort uk3; // not used?
+ushort uk4; // not used?
+FLAGS flags; // bit 2 means compressed, 1 and 4 are unknown
+ushort numImages; // number of images
+
+if((flags & 2) == 0) // uncompressed data
+{
+	struct {
+		struct {
+			byte data[width];
+		} lines[height] <optimize=false>;
+	} images[numImages] <optimize=false>;
+}
+else // compressed data
+{
+	struct {
+		uint size;
+		byte data[size];
+	} images[numImages]<optimize=false>;
+}
+}}}
+
+The compression used in some files is as follows. \\
+Many thanks to GameZelda who discovered the algorithm (http://forum.xentax.com/viewtopic.php?p=33162#p33162)
+{{{
+#!c
+/**
+* Uncompress a Beast and Bumpkins RLE-encoded data block.
+*
+* [in] in: The input (compressed) data.
+* [in] inSize: The size of the input data.
+* [out] out: The output (uncompressed) data.
+* [out] outSize: The size of the output data.
+*
+* (For images, outSize = width * height).
+*
+* TODO: Add bounds checking.
+*/
+bool unRLE(const uint8_t *in, size_t inSize, uint8_t *out, size_t outSize)
+{
+    size_t inPos = 0, outPos = 0;
+    uint8_t copyByte = in[0];
+
+    while (outPos < outSize)
+    {
+        if (in[inPos] == copyByte)
+        {
+            uint8_t count = in[inPos + 1];
+            inPos += 2;
+
+            while (count--)
+                out[outPos++] = copyByte;
+        }
+        else
+        {
+            out[outPos++] = in[inPos++];
+        }
+    }
+
+    return true;
+}
+}}}
+
+See the OpenBB implementation for more details:
+<<file openbb/io/mfbfile.d>>
+
+== .FAT sound banks ==
+
+They contain environmental sound data.
+
+Structure:
+{{{
+#!d
+char magic[4];
+uint numFiles;
+struct Entry
+{
+	int offset;
+	int size;
+	int type;
+	int flag;
+} directory[numFiles];
+
+local int i;
+for(i=0; i<numFiles; i++)
+{
+    struct data
+    {
+        byte data[directory[i].size];
+    } datas;
+}
+}}}
+
+Also see the OpenBB implementation:
+<<file openbb/io/fatfile.d>>
