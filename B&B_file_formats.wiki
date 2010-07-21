@@ -1,6 +1,8 @@
 This article explains some the file formats used by B&B in detail.
 
+{{
 <<toc>>
+}}
 
 == .BOX archives ==
 
