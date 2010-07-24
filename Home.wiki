@@ -13,8 +13,9 @@ Find some details about the file formats used in the original B&B game here: [[B
 
 * get SFML2
 ** {{{svn co https://sfml.svn.sourceforge.net/svnroot/sfml/branches/sfml2}}}
-* build it (check the build folder)
-* DSFML/import contains the necessary files and needs to be found by your D compiler
+* build all the CSFML-DLLs except system (check the build folder)
+* DSFML/import contains the necessary import files for OpenBB to build and needs to be found by your D compiler
 * get OpenBB
 ** {{{hg clone http://bitbucket.org/trass3r/openbb}}}
 * on Windows, get xfBuild from http://bitbucket.org/h3r3tic/xfbuild/wiki/Home and try {{{make.bat}}}
+* copy the CSFML dlls into the bin folder as well as VIDEO.BOX and BBRBANK.FAT from your B&B installation
