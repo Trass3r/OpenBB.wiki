@@ -7,3 +7,14 @@ Welcome to OpenBB! This project aims to create an open-source remake of the icon
 == File formats ==
 
 Find some details about the file formats used in the original B&B game here: [[B&B file formats]]
+
+
+== Build instructions ==
+
+* get SFML2
+** {{{svn co https://sfml.svn.sourceforge.net/svnroot/sfml/branches/sfml2}}}
+* build it (check the build folder)
+* DSFML/import contains the necessary files and needs to be found by your D compiler
+* get OpenBB
+** {{{hg clone http://bitbucket.org/trass3r/openbb}}}
+* on Windows, get xfBuild from http://bitbucket.org/h3r3tic/xfbuild/wiki/Home and try {{{make.bat}}}
