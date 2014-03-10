@@ -1,7 +1,5 @@
 This article explains some the file formats used by B&B in detail.
 
-<<toc>>
-
 == .BOX archives ==
 
 The .BOX files used by Beasts & Bumpkins are normal archives storing one file after the other without any directory.
