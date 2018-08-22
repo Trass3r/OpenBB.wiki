@@ -1,0 +1,47 @@
+B&B includes a hidden map editor mode which can be enabled by setting byte 0x828A0 in BEASTS.EXE to 1.
+Then F11 can be used to toggle between different game modes.
+
+### Map Editor Controls
+- F2: System info
+- F3: network info
+- F4: start/stop recording
+- F5: play/stop recorded demo
+- Ctrl + F6: remove Fog of war
+- F6: recalculate fog of war
+- F7: print global map coords of screen center
+- F11: switch editor mode
+- numbers: nothing?
+- tab: affects ground tiles
+- space: print info about entity under mouse cursor (the peasants even have names!)
+- insert: nothing?
+- delete: mushrooms and the like
+- A: change Team of Entity under mouse cursor
+- Ctrl+C: accuse entity under cursor of murder??
+- C: nothing??
+- Shift+D: toggle demo
+- Ctrl+D: toggle diseases?
+- D: debug graphics update
+- E: switch sex, does not work?
+- Ctrl+F: nothing?
+- F: prints something
+- G: 10000 Gold
+- H: spawn village
+- I: check disc gui
+- K: clear statistics
+- Shift+L: display tile ownership
+- Ctrl+L: recalculate ownership lists
+- Ctrl+M: create villager
+- M: create mushroom
+- N: new village name, how to confirm??
+- L: show FPS
+- Ctrl+P: switch to neutral player
+- P: edit other players
+- Ctrl+R: reset map
+- R: nothing
+- Ctrl+S: previous State of current obj?
+- S: next State of current obj?
+- T: check if peasant can escape
+- Ctrl+U: some graphics, mostly black not really good
+- U:
+- V: obj current tile something::: hmm nothing
+- Numpad0: screenshot
